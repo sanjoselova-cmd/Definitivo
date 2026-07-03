@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti</title>
+    <style>
+        body { margin: 0; background: #050505; height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden; font-family: 'Arial', sans-serif; }
+        
+        /* Efecto de estrellas/brillos */
+        .brillo { position: absolute; width: 3px; height: 3px; background: white; border-radius: 50%; animation: parpadear 2s infinite; }
+        @keyframes parpadear { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* Botón elegante */
+        #btn-start { padding: 20px 40px; font-size: 1.2rem; background: linear-gradient(45deg, #ff69b4, #8a2be2); color: white; border: none; border-radius: 50px; cursor: pointer; z-index: 10; transition: transform 0.3s; }
+        #btn-start:hover { transform: scale(1.1); }
+
+        #escenario { display: none; text-align: center; }
+        
+        /* Flores complejas */
+        .jardin { display: flex; gap: 40px; justify-content: center; align-items: flex-end; height: 250px; }
+        .flor { display: flex; flex-direction: column; align-items: center; }
+        .tallo { width: 6px; height: 120px; background: linear-gradient(to top, #004d00, #4caf50); border-radius: 3px; }
+        .cabeza { width: 60px; height: 60px; background: #ffd700; border-radius: 50%; box-shadow: 0 0 30px #ffd700; animation: balanceo 3s infinite ease-in-out; transform-origin: bottom center; }
+        
+        @keyframes balanceo { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+
+        /* Corazones flotantes */
+        .corazon { position: absolute; font-size: 20px; animation: flotar 5s linear infinite; }
+        @keyframes flotar { 0% { transform: translateY(100vh); opacity: 1; } 100% { transform: translateY(-10vh); opacity: 0; } }
+
+        h1 { color: white; font-size: 1.8rem; margin-top: 30px; text-shadow: 0 0 15px #ff69b4; opacity: 0; transition: 3s; }
+    </style>
+</head>
+<body>
+
+    <button id="btn-start" onclick="iniciar()">Abrir Sorpresa</button>
+
+    <div id="escenario">
+        <div class="jardin">
+            <div class="flor"><div class="tallo"></div><div class="cabeza"></div></div>
+            <div class="flor" style="margin-bottom: 30px;"><div class="tallo"></div><div class="cabeza"></div></div>
+            <div class="flor"><div class="tallo"></div><div class="cabeza"></div></div>
+        </div>
+        <h1 id="texto">Ni todas las flores del mundo juntas<br>igualarían tu belleza</h1>
+    </div>
+
+    <script>
+        function iniciar() {
+            document.getElementById('btn-start').style.display = 'none';
+            document.getElementById('escenario').style.display = 'block';
+            document.getElementById('texto').style.opacity = '1';
+            
+            // Crear brillos aleatorios
+            for(let i=0; i<30; i++) {
+                let div = document.createElement('div');
+                div.className = 'brillo';
+                div.style.left = Math.random()*100 + '%';
+                div.style.top = Math.random()*100 + '%';
+                div.style.animationDelay = Math.random()*2 + 's';
+                document.body.appendChild(div);
+            }
+            // Crear corazones aleatorios
+            for(let i=0; i<10; i++) {
+                let cora = document.createElement('div');
+                cora.className = 'corazon';
+                cora.innerHTML = '❤️';
+                cora.style.left = Math.random()*100 + '%';
+                cora.style.animationDuration = (Math.random()*3 + 3) + 's';
+                document.body.appendChild(cora);
+            }
+        }
+    </script>
+</body>
+</html>
